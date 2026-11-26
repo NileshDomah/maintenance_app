@@ -1,0 +1,92 @@
+rules_version = '2';
+
+// Permissions follow the account (role stored on the users/{uid} doc),
+// not the device, so the same employee gets the same access on any phone
+// they log into. Every write is re-checked here even though the app's
+// UI also hides admin-only controls from technicians.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userDoc().data.role == 'admin';
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && userDoc().data.active == true;
+    }
+
+    // Maps clocking card id -> account email, so login can resolve the
+    // right Firebase Auth account before the caller is signed in. No
+    // sensitive data beyond an internal, opaque email; only an admin can
+    // repoint or remove an entry (e.g. reassigning a card number).
+    match /card_lookup/{cardId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users: admins manage all accounts; a user may read their own doc
+    // (needed at login to resolve their own role) but never edit it.
+    match /users/{uid} {
+      allow read: if isAdmin() || request.auth.uid == uid;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Machines, spare parts, manuals: readable by any active signed-in
+    // employee, writable only by admins.
+    match /machines/{machineId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /spare_parts/{partId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /manuals/{manualId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Maintenance records: technicians and admins can both read and
+    // submit (create) new checklists. Only admins may edit or delete a
+    // saved record, and the uploader identity fields must match the
+    // caller so nobody can submit a record under someone else's name.
+    match /maintenance_records/{recordId} {
+      allow read: if isActiveUser();
+      allow create: if isActiveUser()
+                    && request.resource.data.uploadedByUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Checklist templates: readable by any active employee (so a
+    // technician can load the right one from a machine), writable (and
+    // approved) only by admins. Unapproved templates still exist here so
+    // an admin can review them before they go live.
+    match /checklist_templates/{templateId} {
+      allow read: if isActiveUser();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Checklist/inspection submissions: any active employee can read and
+    // submit a brand-new record, with their own identity enforced. Only
+    // an admin can edit a record afterwards — and in practice the app
+    // only ever uses that to attach a review (see ChecklistSubmissionService),
+    // never to alter the original results.
+    match /checklist_submissions/{submissionId} {
+      allow read: if isActiveUser();
+      allow create: if isActiveUser()
+                    && request.resource.data.submittedByUid == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+  }
+}
