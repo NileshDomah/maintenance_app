@@ -9,7 +9,7 @@ import '../models/user_role.dart';
 
 /// Hardcoded sample data so the app can be demoed end-to-end before a
 /// real Firebase project is connected. Nothing here is persisted.
-const kDemoMode = true;
+const kDemoMode = false;
 
 final demoAdmin = const AppUser(
   uid: 'demo-admin',

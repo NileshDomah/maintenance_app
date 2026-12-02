@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/machine.dart';
 import '../../services/machine_service.dart';
+import '../../theme/app_theme.dart';
 
 class MachineProfileScreen extends StatelessWidget {
   const MachineProfileScreen({super.key, required this.machineId});
@@ -29,12 +30,19 @@ class MachineProfileScreen extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       if (machine.photoUrl != null)
-                        CachedNetworkImage(
-                          imageUrl: machine.photoUrl!,
-                          fit: BoxFit.cover,
-                          errorWidget: (_, __, ___) =>
-                              Container(color: Colors.grey.shade800),
-                        )
+                        machine.photoUrl!.startsWith('http')
+                            ? CachedNetworkImage(
+                                imageUrl: machine.photoUrl!,
+                                fit: BoxFit.cover,
+                                errorWidget: (_, __, ___) =>
+                                    Container(color: Colors.grey.shade800),
+                              )
+                            : Image.asset(
+                                machine.photoUrl!,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) =>
+                                    Container(color: Colors.grey.shade800),
+                              )
                       else
                         Container(color: Colors.grey.shade800),
                       DecoratedBox(
@@ -152,8 +160,8 @@ class _SectionTile extends StatelessWidget {
         contentPadding: const EdgeInsets.all(16),
         leading: CircleAvatar(
           radius: 26,
-          backgroundColor: const Color(0xFF0B5FA5).withValues(alpha: 0.1),
-          child: Icon(icon, color: const Color(0xFF0B5FA5), size: 28),
+          backgroundColor: AppTheme.softBlue,
+          child: Icon(icon, color: AppTheme.primaryBlue, size: 28),
         ),
         title: Text(title,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),

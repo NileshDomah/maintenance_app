@@ -65,7 +65,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final user = session.currentUser;
 
     return AppShell(
-      appBarTitle: 'Home',
+      titleWidget: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('assets/branding/rtknits_logo.png', height: 28),
+          const SizedBox(width: 10),
+          const Text('MachineCare'),
+        ],
+      ),
       actions: [
         if (session.isAdmin)
           IconButton(

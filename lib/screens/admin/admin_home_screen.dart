@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import 'manage_machines_screen.dart';
 import 'manage_users_screen.dart';
 import 'review_dashboard_screen.dart';
+import 'seed_database_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -42,6 +43,15 @@ class AdminHomeScreen extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const ManageUsersScreen()),
             ),
           ),
+          _AdminTile(
+            icon: Icons.cloud_upload_outlined,
+            title: 'Seed Database',
+            subtitle: 'One-time: copy sample machines/checklists into the shared database',
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SeedDatabaseScreen()),
+            ),
+          ),
         ],
       ),
     );
@@ -66,7 +76,7 @@ class _AdminTile extends StatelessWidget {
     return Card(
       child: ListTile(
         contentPadding: const EdgeInsets.all(16),
-        leading: Icon(icon, size: 32, color: AppTheme.darkGreen),
+        leading: Icon(icon, size: 32, color: AppTheme.primaryBlue),
         title: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
         subtitle: Text(subtitle),
         trailing: const Icon(Icons.chevron_right),

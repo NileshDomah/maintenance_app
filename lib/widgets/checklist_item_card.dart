@@ -96,7 +96,7 @@ class _ChecklistItemCardState extends State<ChecklistItemCard> {
               children: [
                 CircleAvatar(
                   radius: 14,
-                  backgroundColor: AppTheme.darkGreen,
+                  backgroundColor: AppTheme.primaryBlue,
                   child: Text('${widget.order}',
                       style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
                 ),

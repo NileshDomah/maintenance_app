@@ -7,7 +7,6 @@ import 'screens/home/home_screen.dart';
 import 'screens/home/qr_scan_screen.dart';
 import 'demo/bypass_session.dart';
 import 'demo/demo_data.dart';
-// import 'demo/demo_session.dart'; // TEMP: unused while login is bypassed
 import 'screens/admin/admin_home_screen.dart';
 import 'screens/checklist/preventive_maintenance_screen.dart';
 import 'screens/machine/machine_profile_screen.dart';
@@ -37,7 +36,7 @@ class MaintenanceApp extends StatelessWidget {
         // TEMP: login screen is disabled for now (see _RootRouter below)
         // so every session is auto-signed-in as an admin. Restore with:
         //   ChangeNotifierProvider<AppSession>(
-        //     create: (_) => kDemoMode ? DemoSession() : Session(AuthService()),
+        //     create: (_) => Session(AuthService()),
         //   ),
         ChangeNotifierProvider<AppSession>(create: (_) => BypassSession()),
       ],

@@ -61,6 +61,9 @@ class MachineService {
     required String brand,
     required String model,
     required String serialNumber,
+    String department = '',
+    String location = '',
+    String description = '',
     String? photoUrl,
   }) async {
     final qrCodeData = 'RTK-MACHINE-${_uuid.v4()}';
@@ -72,6 +75,9 @@ class MachineService {
         brand: brand.trim(),
         model: model.trim(),
         serialNumber: serialNumber.trim(),
+        department: department.trim(),
+        location: location.trim(),
+        description: description.trim(),
         photoUrl: photoUrl,
         qrCodeData: qrCodeData,
       );
@@ -86,6 +92,9 @@ class MachineService {
       brand: brand.trim(),
       model: model.trim(),
       serialNumber: serialNumber.trim(),
+      department: department.trim(),
+      location: location.trim(),
+      description: description.trim(),
       photoUrl: photoUrl,
       qrCodeData: qrCodeData,
     );

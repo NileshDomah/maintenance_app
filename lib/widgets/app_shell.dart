@@ -18,6 +18,7 @@ class AppShell extends StatelessWidget {
     required this.onDestinationSelected,
     required this.body,
     this.appBarTitle,
+    this.titleWidget,
     this.actions,
   });
 
@@ -26,6 +27,8 @@ class AppShell extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final Widget body;
   final String? appBarTitle;
+  /// Takes precedence over [appBarTitle] when set (e.g. a logo + text row).
+  final Widget? titleWidget;
   final List<Widget>? actions;
 
   static const double _wideBreakpoint = 840;
@@ -34,11 +37,11 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= _wideBreakpoint;
 
+    final title = titleWidget ?? (appBarTitle == null ? null : Text(appBarTitle!));
+
     if (!isWide) {
       return Scaffold(
-        appBar: appBarTitle == null
-            ? null
-            : AppBar(title: Text(appBarTitle!), actions: actions),
+        appBar: title == null ? null : AppBar(title: title, actions: actions),
         body: body,
         bottomNavigationBar: destinations.length < 2
             ? null
@@ -57,7 +60,7 @@ class AppShell extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: appBarTitle == null ? null : AppBar(title: Text(appBarTitle!), actions: actions),
+      appBar: title == null ? null : AppBar(title: title, actions: actions),
       body: Row(
         children: [
           if (destinations.length > 1)

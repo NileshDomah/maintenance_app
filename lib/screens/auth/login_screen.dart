@@ -92,18 +92,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(Icons.precision_manufacturing,
-                        size: 72, color: AppTheme.darkGreen),
-                    const SizedBox(height: 12),
+                    Image.asset('assets/branding/rtknits_logo.png', height: 64),
+                    const SizedBox(height: 16),
                     const Text(
                       'MachineCare',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                    ),
-                    const Text(
-                      'RT Knits Ltd.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.primaryBlue,
+                      ),
                     ),
                     const SizedBox(height: 32),
                     TextFormField(

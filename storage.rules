@@ -36,5 +36,21 @@ service firebase.storage {
       allow create: if isSignedIn();
       allow update, delete: if isAdmin();
     }
+
+    // Checklist template reference photos: admin-managed (set when a
+    // template is created/approved).
+    match /checklist_templates/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Checklist/inspection submission fault photos: any active employee
+    // can upload new ones with their submission; only admins can
+    // overwrite/delete afterwards.
+    match /checklist_submissions/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
   }
 }

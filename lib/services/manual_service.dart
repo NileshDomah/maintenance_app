@@ -55,6 +55,26 @@ class ManualService {
     return manual;
   }
 
+  /// Admin-only: records a manual entry with no backing file yet (e.g.
+  /// seeding a title placeholder before the real PDF is uploaded).
+  Future<ManualDoc> createPlaceholder({
+    required String machineId,
+    required String title,
+    required ManualCategory category,
+  }) async {
+    final doc = _manuals.doc();
+    final manual = ManualDoc(
+      id: doc.id,
+      machineId: machineId,
+      title: title.trim(),
+      category: category,
+      fileUrl: '',
+      uploadedAt: DateTime.now(),
+    );
+    await doc.set(manual.toMap());
+    return manual;
+  }
+
   Future<void> delete(ManualDoc manual) async {
     await _storage.refFromURL(manual.fileUrl).delete();
     await _manuals.doc(manual.id).delete();
